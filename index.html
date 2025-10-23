@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZARA — Reward Landing</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f7f7;
+      --surface:#ffffff;
+      --text:#0a0a0a;
+      --muted:#6b7280;
+      --brand:#000000;
+      --card-from:#0a0a0a;
+      --card-to:#1a1a1a;
+    }
+    *{ box-sizing:border-box }
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.5;
+    }
+    .container{
+      max-width:1100px;
+      margin-inline:auto;
+      padding:40px 20px;
+      text-align:center;
+    }
+    .brand-badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 16px; border:1px solid #e5e7eb; border-radius:999px; background:#fff;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700; font-size:18px; letter-spacing:.05em;
+    }
+    .brand-dot{ width:10px; height:10px; border-radius:50%; background:#000; }
+
+    /* HERO CARD */
+    .hero{ display:flex; flex-direction:column; align-items:center; gap:20px; margin-top:40px }
+    .reward-card{
+      position:relative;
+      width:min(420px,92vw);
+      aspect-ratio:420/250;
+      border-radius:20px;
+      background:linear-gradient(145deg,var(--card-from),var(--card-to));
+      color:#fff;
+      border:2px solid #000;
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+      overflow:hidden;
+      padding:24px 28px;
+    }
+    .reward-card::before{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 60%);
+      pointer-events:none;
+    }
+    .rc-amount{
+      position:absolute; top:20px; left:24px;
+      font-size:32px; font-weight:800; letter-spacing:.02em;
+    }
+    .rc-title{
+      position:absolute; inset:0; display:grid; place-items:center;
+      font-family:"Cormorant Garamond", serif;
+      font-size:44px; font-weight:700; letter-spacing:.25em; text-transform:uppercase;
+    }
+
+    /* SUBTEXT BELOW CARD */
+    .hero-title{
+      font-size:28px;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:#000;
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+    }
+    .hero-sub{
+      font-size:16px;
+      color:#444;
+      max-width:600px;
+      margin-inline:auto;
+      line-height:1.6;
+    }
+
+    /* CTA */
+    .cta-wrap{ margin-top:28px }
+    .cta{
+      display:inline-block;
+      text-decoration:none;
+      text-align:center;
+      padding:16px 36px;
+      font-size:18px;
+      font-weight:700;
+      border-radius:999px;
+      background:#000;
+      color:#fff;
+      box-shadow:0 8px 20px rgba(0,0,0,.3);
+      transition:transform .1s ease, filter .2s ease;
+    }
+    .cta:hover{ filter:brightness(1.1) }
+    .cta:active{ transform:translateY(1px) }
+
+    /* GRID */
+    .grid{
+      display:grid; gap:24px; grid-template-columns:1fr; margin-top:40px; text-align:left;
+    }
+    @media (min-width:900px){ .grid{ grid-template-columns:1fr 1fr } }
+
+    .card{
+      background:var(--surface); border-radius:16px; border:1px solid #e5e7eb;
+      padding:24px; box-shadow:0 6px 18px rgba(0,0,0,.08);
+    }
+    .card h2{ margin:0 0 12px; font-size:22px }
+    .list{ list-style:none; padding:0; margin:0; display:grid; gap:10px }
+    .item{
+      display:flex; gap:10px; align-items:flex-start; background:#fff;
+      border:1px dashed #e5e7eb; border-radius:10px; padding:12px 14px;
+    }
+    .bullet{ width:10px; height:10px; border-radius:50%; background:#000; margin-top:6px }
+
+    .faq details{ border:1px solid #e5e7eb; border-radius:10px; padding:14px 16px; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,.05) }
+    .faq summary{ font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center }
+    .chev{ font-size:18px; transition:transform .2s ease }
+    details[open] .chev{ transform:rotate(180deg) }
+    .faq p{ margin-top:10px }
+
+    @media (max-width:420px){
+      .rc-amount{ font-size:26px }
+      .rc-title{ font-size:32px; letter-spacing:.18em }
+      .container{ padding:28px 16px }
+      .cta{ width:100%; padding:16px 20px }
+      .hero-title{ font-size:22px }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-badge">
+      <span class="brand-dot"></span>
+      <span>ZARA • Rewards</span>
+    </div>
+
+    <div class="hero">
+      <div class="reward-card" role="region" aria-label="Reward Card">
+        <div class="rc-amount">$750</div>
+        <div class="rc-title">ZARA</div>
+      </div>
+
+      <!-- Updated text under the card -->
+      <h1 class="hero-title">Claim Your Exclusive<br>ZARA Vouch</h1>
+      <p class="hero-sub">
+        Redeem your Vouch in a few easy steps!
+      </p>
+    </div>
+
+    <div class="cta-wrap">
+      <a
+        class="cta"
+        href="https://uplevelrewarded.com/aff_c?offer_id=440&aff_id=122650&source=zaravouch"
+        target="_blank"
+        rel="nofollow noopener"
+      >Claim Now</a>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Quick Start Guide</h2>
+        <ul class="list">
+          <li class="item"><span class="bullet"></span>Click "Claim Now"</li>
+          <li class="item"><span class="bullet"></span>Enter your email & basic info</li>
+          <li class="item"><span class="bullet"></span>Complete <strong>ALL</strong> recommended deals</li>
+          <li class="item"><span class="bullet"></span>Receive your $750 ZARA Gift Card</li>
+        </ul>
+      </section>
+
+      <section class="card faq">
+        <h2>Common Questions</h2>
+        <details>
+          <summary>
+            <span>How long do the deals take?</span>
+            <span class="chev">⌄</span>
+          </summary>
+          <p>Quick 10–20 minute completion time per deal.</p>
+        </details>
+
+        <details>
+          <summary>
+            <span>When do I get paid?</span>
+            <span class="chev">⌄</span>
+          </summary>
+          <p>Payments are processed within 24–48 hours.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
